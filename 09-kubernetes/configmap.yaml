@@ -1,0 +1,13 @@
+# Two preconfigured tasks, mounted into the pods as /etc/my_res.json
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rest-api-config
+data:
+  my_res.json: |
+    {
+      "tasks": [
+        {"id": "task1", "distr": "deterministic", "param": {"time": 2}, "task": "sleep"},
+        {"id": "task2", "distr": "uniform",       "param": {"T": 5},    "task": "cpu"}
+      ]
+    }

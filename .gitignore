@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Generated gRPC stubs (regenerate from timing.proto)
+*_pb2.py
+*_pb2_grpc.py
+
+# Secrets: never commit keys, kubeconfigs or credentials
+*.key
+*_port.txt
+kubeconfig
+*.kubeconfig
+clouds.yaml
+*openrc*
+
+# Lab outputs
+*W-*I-*.txt
+analysis.txt
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*

@@ -1,0 +1,10 @@
+# Debug pod (curl, dig, nslookup, tcpdump) to test the Service from inside the cluster
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nettools
+spec:
+  containers:
+    - name: nettools
+      image: nicolaka/netshoot
+      command: ["sleep", "infinity"]

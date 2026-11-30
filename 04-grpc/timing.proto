@@ -1,0 +1,59 @@
+// Protocol Buffer revision specification
+syntax = "proto3";
+
+// Package declaration to prevent naming conflicts between different projects
+package task;
+
+// Resource message definition, including each field specification and their respective 
+// "tag" used in the binary encoding.
+message Task {
+  string id = 1;
+  string distr = 2;     
+  double param = 3;
+  string task = 4;
+}
+
+// Message definition to list all resources
+message TaskList {
+  repeated Task task = 1;
+}
+
+// Empty message definition
+message Empty {}
+
+// Message definition for creating a new resource (request)
+message CreateTaskRequest {
+  string distr = 1;
+  double param = 2;
+  string task = 3;
+}
+
+// Message definition for creating a new resource (response)
+message CreateTaskResponse {
+  string id = 1;
+  string message = 2;
+}
+
+// Message definition to retrieve a given resource
+message TaskIdRequest {
+  string id = 1;
+}
+
+// Message definition for updating/deleting a given resource (response)
+message UpdateTaskResponse {
+  string message = 1;
+}
+
+// RPC service definition, including the relevant interactions
+service TaskService {
+  // Method to retrieve all resources
+  rpc GetAllTasks (Empty) returns (TaskList);
+  // Method to create a new resource
+  rpc CreateTask (CreateTaskRequest) returns (CreateTaskResponse);
+  // Method to retrieve a specified resource
+  rpc GetTaskById (TaskIdRequest) returns (Task);
+  // Method to update a specified resource
+  rpc UpdateTask (Task) returns (UpdateTaskResponse);
+  // Method to delete a specified resource
+  rpc DeleteTaskById (TaskIdRequest) returns (UpdateTaskResponse);
+}

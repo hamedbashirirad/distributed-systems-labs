@@ -1,0 +1,33 @@
+# Three replicas of the REST API; the ConfigMap file is mounted with subPath
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rest-api-dep
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: rest-api
+  template:
+    metadata:
+      labels:
+        app: rest-api
+    spec:
+      containers:
+        - name: rest-api
+          image: hamedbashirirad/rest_api_kube:v2.3   # replace with your own image
+          ports:
+            - containerPort: 5001
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5001
+            periodSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /etc/my_res.json   # where the file appears in the container
+              subPath: my_res.json          # mount one file, not the whole directory
+      volumes:
+        - name: config
+          configMap:
+            name: rest-api-config

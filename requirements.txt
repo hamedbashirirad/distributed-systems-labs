@@ -1,0 +1,8 @@
+# All Python labs (01-04, 07, 08)
+numpy>=1.26
+flask>=3.0
+requests>=2.31
+grpcio>=1.60
+grpcio-tools>=1.60
+ncclient>=0.6.15
+lxml>=5.0
